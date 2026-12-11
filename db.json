@@ -3,19 +3,19 @@
     {
       "id": "1",
       "name": "The Beatles",
-      "bio": "Британская рок-группа из Ливерпуля, существовавшая с 1960 по 1970 год. Джон Леннон, Пол Маккартни, Джордж Харрисон и Ринго Старр оказали огромное влияние на популярную музыку и студийную звукозапись.",
+      "bio": "English rock band formed in Liverpool, active from 1960 to 1970. John Lennon, Paul McCartney, George Harrison and Ringo Starr had an enormous influence on popular music and studio recording.",
       "photoUrl": "/artists/the-beatles.jpg"
     },
     {
       "id": "2",
       "name": "Queen",
-      "bio": "Британская рок-группа, основанная в Лондоне в 1970 году. Классический состав: Фредди Меркьюри, Брайан Мэй, Роджер Тейлор и Джон Дикон. Известна театральной подачей и многоголосыми вокальными аранжировками.",
+      "bio": "British rock band formed in London in 1970. The classic lineup was Freddie Mercury, Brian May, Roger Taylor and John Deacon. Known for theatrical performances and layered vocal harmonies.",
       "photoUrl": "/artists/queen.jpg"
     },
     {
       "id": "3",
       "name": "David Bowie",
-      "bio": "Британский музыкант, певец и актёр (1947–2016). Постоянно менял образы и стили, от глэм-рока эпохи Зигги Стардаста до экспериментальной электроники берлинской трилогии.",
+      "bio": "English singer, songwriter and actor (1947-2016). Constantly reinvented his image and sound, from the glam rock of Ziggy Stardust to the experimental electronics of the Berlin Trilogy.",
       "photoUrl": "/artists/david-bowie.jpg"
     },
     {
@@ -25,7 +25,7 @@
     {
       "id": "5",
       "name": "King Crimson",
-      "bio": "Британская группа прогрессивного рока, основанная в 1968 году гитаристом Робертом Фриппом. Дебютный альбом группы считается одним из основополагающих в жанре.",
+      "bio": "English progressive rock band formed in 1968 by guitarist Robert Fripp. Their debut album is widely regarded as one of the founding records of the genre.",
       "photoUrl": "/artists/king-crimson.jpg"
     }
   ],
@@ -41,19 +41,51 @@
       "tracklist": [
         { "position": "A1", "title": "Come Together", "durationSeconds": 260 },
         { "position": "A2", "title": "Something", "durationSeconds": 183 },
-        { "position": "A3", "title": "Maxwell's Silver Hammer", "durationSeconds": 207 },
+        {
+          "position": "A3",
+          "title": "Maxwell's Silver Hammer",
+          "durationSeconds": 207
+        },
         { "position": "A4", "title": "Oh! Darling", "durationSeconds": 206 },
-        { "position": "A5", "title": "Octopus's Garden", "durationSeconds": 171 },
-        { "position": "A6", "title": "I Want You (She's So Heavy)", "durationSeconds": 467 },
-        { "position": "B1", "title": "Here Comes the Sun", "durationSeconds": 185 },
+        {
+          "position": "A5",
+          "title": "Octopus's Garden",
+          "durationSeconds": 171
+        },
+        {
+          "position": "A6",
+          "title": "I Want You (She's So Heavy)",
+          "durationSeconds": 467
+        },
+        {
+          "position": "B1",
+          "title": "Here Comes the Sun",
+          "durationSeconds": 185
+        },
         { "position": "B2", "title": "Because", "durationSeconds": 165 },
-        { "position": "B3", "title": "You Never Give Me Your Money", "durationSeconds": 242 },
+        {
+          "position": "B3",
+          "title": "You Never Give Me Your Money",
+          "durationSeconds": 242
+        },
         { "position": "B4", "title": "Sun King", "durationSeconds": 146 },
-        { "position": "B5", "title": "Mean Mr. Mustard", "durationSeconds": 66 },
+        {
+          "position": "B5",
+          "title": "Mean Mr. Mustard",
+          "durationSeconds": 66
+        },
         { "position": "B6", "title": "Polythene Pam", "durationSeconds": 72 },
-        { "position": "B7", "title": "She Came In Through the Bathroom Window", "durationSeconds": 117 },
+        {
+          "position": "B7",
+          "title": "She Came In Through the Bathroom Window",
+          "durationSeconds": 117
+        },
         { "position": "B8", "title": "Golden Slumbers", "durationSeconds": 91 },
-        { "position": "B9", "title": "Carry That Weight", "durationSeconds": 96 },
+        {
+          "position": "B9",
+          "title": "Carry That Weight",
+          "durationSeconds": 96
+        },
         { "position": "B10", "title": "The End", "durationSeconds": 139 },
         { "position": "B11", "title": "Her Majesty", "durationSeconds": 23 }
       ]
@@ -69,18 +101,54 @@
       "tracklist": [
         { "position": "A1", "title": "Taxman", "durationSeconds": 159 },
         { "position": "A2", "title": "Eleanor Rigby", "durationSeconds": 127 },
-        { "position": "A3", "title": "I'm Only Sleeping", "durationSeconds": 181 },
+        {
+          "position": "A3",
+          "title": "I'm Only Sleeping",
+          "durationSeconds": 181
+        },
         { "position": "A4", "title": "Love You To", "durationSeconds": 181 },
-        { "position": "A5", "title": "Here, There and Everywhere", "durationSeconds": 145 },
-        { "position": "A6", "title": "Yellow Submarine", "durationSeconds": 158 },
-        { "position": "A7", "title": "She Said She Said", "durationSeconds": 157 },
-        { "position": "B1", "title": "Good Day Sunshine", "durationSeconds": 129 },
-        { "position": "B2", "title": "And Your Bird Can Sing", "durationSeconds": 121 },
+        {
+          "position": "A5",
+          "title": "Here, There and Everywhere",
+          "durationSeconds": 145
+        },
+        {
+          "position": "A6",
+          "title": "Yellow Submarine",
+          "durationSeconds": 158
+        },
+        {
+          "position": "A7",
+          "title": "She Said She Said",
+          "durationSeconds": 157
+        },
+        {
+          "position": "B1",
+          "title": "Good Day Sunshine",
+          "durationSeconds": 129
+        },
+        {
+          "position": "B2",
+          "title": "And Your Bird Can Sing",
+          "durationSeconds": 121
+        },
         { "position": "B3", "title": "For No One", "durationSeconds": 121 },
         { "position": "B4", "title": "Doctor Robert", "durationSeconds": 135 },
-        { "position": "B5", "title": "I Want to Tell You", "durationSeconds": 149 },
-        { "position": "B6", "title": "Got to Get You into My Life", "durationSeconds": 150 },
-        { "position": "B7", "title": "Tomorrow Never Knows", "durationSeconds": 177 }
+        {
+          "position": "B5",
+          "title": "I Want to Tell You",
+          "durationSeconds": 149
+        },
+        {
+          "position": "B6",
+          "title": "Got to Get You into My Life",
+          "durationSeconds": 150
+        },
+        {
+          "position": "B7",
+          "title": "Tomorrow Never Knows",
+          "durationSeconds": 177
+        }
       ]
     },
     {
@@ -92,19 +160,59 @@
       "stock": 0,
       "coverUrl": "/covers/sgt-pepper.jpg",
       "tracklist": [
-        { "position": "A1", "title": "Sgt. Pepper's Lonely Hearts Club Band", "durationSeconds": 122 },
-        { "position": "A2", "title": "With a Little Help from My Friends", "durationSeconds": 164 },
-        { "position": "A3", "title": "Lucy in the Sky with Diamonds", "durationSeconds": 208 },
+        {
+          "position": "A1",
+          "title": "Sgt. Pepper's Lonely Hearts Club Band",
+          "durationSeconds": 122
+        },
+        {
+          "position": "A2",
+          "title": "With a Little Help from My Friends",
+          "durationSeconds": 164
+        },
+        {
+          "position": "A3",
+          "title": "Lucy in the Sky with Diamonds",
+          "durationSeconds": 208
+        },
         { "position": "A4", "title": "Getting Better", "durationSeconds": 167 },
         { "position": "A5", "title": "Fixing a Hole", "durationSeconds": 156 },
-        { "position": "A6", "title": "She's Leaving Home", "durationSeconds": 215 },
-        { "position": "A7", "title": "Being for the Benefit of Mr. Kite!", "durationSeconds": 157 },
-        { "position": "B1", "title": "Within You Without You", "durationSeconds": 305 },
-        { "position": "B2", "title": "When I'm Sixty-Four", "durationSeconds": 157 },
+        {
+          "position": "A6",
+          "title": "She's Leaving Home",
+          "durationSeconds": 215
+        },
+        {
+          "position": "A7",
+          "title": "Being for the Benefit of Mr. Kite!",
+          "durationSeconds": 157
+        },
+        {
+          "position": "B1",
+          "title": "Within You Without You",
+          "durationSeconds": 305
+        },
+        {
+          "position": "B2",
+          "title": "When I'm Sixty-Four",
+          "durationSeconds": 157
+        },
         { "position": "B3", "title": "Lovely Rita", "durationSeconds": 162 },
-        { "position": "B4", "title": "Good Morning Good Morning", "durationSeconds": 161 },
-        { "position": "B5", "title": "Sgt. Pepper's Lonely Hearts Club Band (Reprise)", "durationSeconds": 79 },
-        { "position": "B6", "title": "A Day in the Life", "durationSeconds": 333 }
+        {
+          "position": "B4",
+          "title": "Good Morning Good Morning",
+          "durationSeconds": 161
+        },
+        {
+          "position": "B5",
+          "title": "Sgt. Pepper's Lonely Hearts Club Band (Reprise)",
+          "durationSeconds": 79
+        },
+        {
+          "position": "B6",
+          "title": "A Day in the Life",
+          "durationSeconds": 333
+        }
       ]
     },
     {
@@ -116,18 +224,54 @@
       "stock": 6,
       "coverUrl": "/covers/a-night-at-the-opera.jpg",
       "tracklist": [
-        { "position": "A1", "title": "Death on Two Legs (Dedicated to...)", "durationSeconds": 223 },
-        { "position": "A2", "title": "Lazing on a Sunday Afternoon", "durationSeconds": 68 },
-        { "position": "A3", "title": "I'm in Love with My Car", "durationSeconds": 185 },
-        { "position": "A4", "title": "You're My Best Friend", "durationSeconds": 170 },
+        {
+          "position": "A1",
+          "title": "Death on Two Legs (Dedicated to...)",
+          "durationSeconds": 223
+        },
+        {
+          "position": "A2",
+          "title": "Lazing on a Sunday Afternoon",
+          "durationSeconds": 68
+        },
+        {
+          "position": "A3",
+          "title": "I'm in Love with My Car",
+          "durationSeconds": 185
+        },
+        {
+          "position": "A4",
+          "title": "You're My Best Friend",
+          "durationSeconds": 170
+        },
         { "position": "A5", "title": "'39", "durationSeconds": 210 },
         { "position": "A6", "title": "Sweet Lady", "durationSeconds": 241 },
-        { "position": "A7", "title": "Seaside Rendezvous", "durationSeconds": 133 },
-        { "position": "B1", "title": "The Prophet's Song", "durationSeconds": 497 },
-        { "position": "B2", "title": "Love of My Life", "durationSeconds": 218 },
+        {
+          "position": "A7",
+          "title": "Seaside Rendezvous",
+          "durationSeconds": 133
+        },
+        {
+          "position": "B1",
+          "title": "The Prophet's Song",
+          "durationSeconds": 497
+        },
+        {
+          "position": "B2",
+          "title": "Love of My Life",
+          "durationSeconds": 218
+        },
         { "position": "B3", "title": "Good Company", "durationSeconds": 206 },
-        { "position": "B4", "title": "Bohemian Rhapsody", "durationSeconds": 355 },
-        { "position": "B5", "title": "God Save the Queen", "durationSeconds": 71 }
+        {
+          "position": "B4",
+          "title": "Bohemian Rhapsody",
+          "durationSeconds": 355
+        },
+        {
+          "position": "B5",
+          "title": "God Save the Queen",
+          "durationSeconds": 71
+        }
       ]
     },
     {
@@ -139,17 +283,53 @@
       "stock": 4,
       "coverUrl": "/covers/news-of-the-world.jpg",
       "tracklist": [
-        { "position": "A1", "title": "We Will Rock You", "durationSeconds": 122 },
-        { "position": "A2", "title": "We Are the Champions", "durationSeconds": 179 },
-        { "position": "A3", "title": "Sheer Heart Attack", "durationSeconds": 206 },
-        { "position": "A4", "title": "All Dead, All Dead", "durationSeconds": 190 },
-        { "position": "A5", "title": "Spread Your Wings", "durationSeconds": 274 },
-        { "position": "B1", "title": "Fight from the Inside", "durationSeconds": 183 },
-        { "position": "B2", "title": "Get Down, Make Love", "durationSeconds": 231 },
-        { "position": "B3", "title": "Sleeping on the Sidewalk", "durationSeconds": 186 },
+        {
+          "position": "A1",
+          "title": "We Will Rock You",
+          "durationSeconds": 122
+        },
+        {
+          "position": "A2",
+          "title": "We Are the Champions",
+          "durationSeconds": 179
+        },
+        {
+          "position": "A3",
+          "title": "Sheer Heart Attack",
+          "durationSeconds": 206
+        },
+        {
+          "position": "A4",
+          "title": "All Dead, All Dead",
+          "durationSeconds": 190
+        },
+        {
+          "position": "A5",
+          "title": "Spread Your Wings",
+          "durationSeconds": 274
+        },
+        {
+          "position": "B1",
+          "title": "Fight from the Inside",
+          "durationSeconds": 183
+        },
+        {
+          "position": "B2",
+          "title": "Get Down, Make Love",
+          "durationSeconds": 231
+        },
+        {
+          "position": "B3",
+          "title": "Sleeping on the Sidewalk",
+          "durationSeconds": 186
+        },
         { "position": "B4", "title": "Who Needs You", "durationSeconds": 185 },
         { "position": "B5", "title": "It's Late", "durationSeconds": 386 },
-        { "position": "B6", "title": "My Melancholy Blues", "durationSeconds": 209 }
+        {
+          "position": "B6",
+          "title": "My Melancholy Blues",
+          "durationSeconds": 209
+        }
       ]
     },
     {
@@ -163,15 +343,31 @@
       "tracklist": [
         { "position": "A1", "title": "Five Years", "durationSeconds": 282 },
         { "position": "A2", "title": "Soul Love", "durationSeconds": 214 },
-        { "position": "A3", "title": "Moonage Daydream", "durationSeconds": 280 },
+        {
+          "position": "A3",
+          "title": "Moonage Daydream",
+          "durationSeconds": 280
+        },
         { "position": "A4", "title": "Starman", "durationSeconds": 250 },
         { "position": "A5", "title": "It Ain't Easy", "durationSeconds": 178 },
         { "position": "B1", "title": "Lady Stardust", "durationSeconds": 202 },
         { "position": "B2", "title": "Star", "durationSeconds": 167 },
-        { "position": "B3", "title": "Hang On to Yourself", "durationSeconds": 160 },
+        {
+          "position": "B3",
+          "title": "Hang On to Yourself",
+          "durationSeconds": 160
+        },
         { "position": "B4", "title": "Ziggy Stardust", "durationSeconds": 193 },
-        { "position": "B5", "title": "Suffragette City", "durationSeconds": 205 },
-        { "position": "B6", "title": "Rock 'n' Roll Suicide", "durationSeconds": 178 }
+        {
+          "position": "B5",
+          "title": "Suffragette City",
+          "durationSeconds": 205
+        },
+        {
+          "position": "B6",
+          "title": "Rock 'n' Roll Suicide",
+          "durationSeconds": 178
+        }
       ]
     },
     {
@@ -184,16 +380,36 @@
       "coverUrl": "/covers/hunky-dory.jpg",
       "tracklist": [
         { "position": "A1", "title": "Changes", "durationSeconds": 217 },
-        { "position": "A2", "title": "Oh! You Pretty Things", "durationSeconds": 192 },
-        { "position": "A3", "title": "Eight Line Poem", "durationSeconds": 175 },
+        {
+          "position": "A2",
+          "title": "Oh! You Pretty Things",
+          "durationSeconds": 192
+        },
+        {
+          "position": "A3",
+          "title": "Eight Line Poem",
+          "durationSeconds": 175
+        },
         { "position": "A4", "title": "Life on Mars?", "durationSeconds": 233 },
         { "position": "A5", "title": "Kooks", "durationSeconds": 173 },
         { "position": "A6", "title": "Quicksand", "durationSeconds": 308 },
-        { "position": "B1", "title": "Fill Your Heart", "durationSeconds": 187 },
+        {
+          "position": "B1",
+          "title": "Fill Your Heart",
+          "durationSeconds": 187
+        },
         { "position": "B2", "title": "Andy Warhol", "durationSeconds": 236 },
-        { "position": "B3", "title": "Song for Bob Dylan", "durationSeconds": 252 },
+        {
+          "position": "B3",
+          "title": "Song for Bob Dylan",
+          "durationSeconds": 252
+        },
         { "position": "B4", "title": "Queen Bitch", "durationSeconds": 198 },
-        { "position": "B5", "title": "The Bewlay Brothers", "durationSeconds": 322 }
+        {
+          "position": "B5",
+          "title": "The Bewlay Brothers",
+          "durationSeconds": 322
+        }
       ]
     },
     {
@@ -205,16 +421,28 @@
       "stock": 5,
       "coverUrl": "/covers/heroes.jpg",
       "tracklist": [
-        { "position": "A1", "title": "Beauty and the Beast", "durationSeconds": 212 },
+        {
+          "position": "A1",
+          "title": "Beauty and the Beast",
+          "durationSeconds": 212
+        },
         { "position": "A2", "title": "Joe the Lion", "durationSeconds": 185 },
         { "position": "A3", "title": "\"Heroes\"", "durationSeconds": 367 },
-        { "position": "A4", "title": "Sons of the Silent Age", "durationSeconds": 195 },
+        {
+          "position": "A4",
+          "title": "Sons of the Silent Age",
+          "durationSeconds": 195
+        },
         { "position": "A5", "title": "Blackout", "durationSeconds": 230 },
         { "position": "B1", "title": "V-2 Schneider", "durationSeconds": 190 },
         { "position": "B2", "title": "Sense of Doubt", "durationSeconds": 237 },
         { "position": "B3", "title": "Moss Garden", "durationSeconds": 303 },
         { "position": "B4", "title": "Neuköln", "durationSeconds": 274 },
-        { "position": "B5", "title": "The Secret Life of Arabia", "durationSeconds": 226 }
+        {
+          "position": "B5",
+          "title": "The Secret Life of Arabia",
+          "durationSeconds": 226
+        }
       ]
     },
     {
@@ -230,7 +458,11 @@
         { "position": "A2", "title": "Cosmic Dancer", "durationSeconds": 270 },
         { "position": "A3", "title": "Jeepster", "durationSeconds": 252 },
         { "position": "A4", "title": "Monolith", "durationSeconds": 229 },
-        { "position": "A5", "title": "Lean Woman Blues", "durationSeconds": 182 },
+        {
+          "position": "A5",
+          "title": "Lean Woman Blues",
+          "durationSeconds": 182
+        },
         { "position": "B1", "title": "Get It On", "durationSeconds": 267 },
         { "position": "B2", "title": "Planet Queen", "durationSeconds": 193 },
         { "position": "B3", "title": "Girl", "durationSeconds": 152 },
@@ -272,11 +504,23 @@
       "stock": 4,
       "coverUrl": "/covers/in-the-court-of-the-crimson-king.jpg",
       "tracklist": [
-        { "position": "A1", "title": "21st Century Schizoid Man", "durationSeconds": 441 },
-        { "position": "A2", "title": "I Talk to the Wind", "durationSeconds": 365 },
+        {
+          "position": "A1",
+          "title": "21st Century Schizoid Man",
+          "durationSeconds": 441
+        },
+        {
+          "position": "A2",
+          "title": "I Talk to the Wind",
+          "durationSeconds": 365
+        },
         { "position": "A3", "title": "Epitaph", "durationSeconds": 527 },
         { "position": "B1", "title": "Moonchild", "durationSeconds": 733 },
-        { "position": "B2", "title": "The Court of the Crimson King", "durationSeconds": 565 }
+        {
+          "position": "B2",
+          "title": "The Court of the Crimson King",
+          "durationSeconds": 565
+        }
       ]
     },
     {
@@ -290,7 +534,11 @@
       "tracklist": [
         { "position": "A1", "title": "Red", "durationSeconds": 380 },
         { "position": "A2", "title": "Fallen Angel", "durationSeconds": 360 },
-        { "position": "A3", "title": "One More Red Nightmare", "durationSeconds": 430 },
+        {
+          "position": "A3",
+          "title": "One More Red Nightmare",
+          "durationSeconds": 430
+        },
         { "position": "B1", "title": "Providence", "durationSeconds": 488 },
         { "position": "B2", "title": "Starless", "durationSeconds": 738 }
       ]
@@ -304,18 +552,34 @@
       "stock": 1,
       "coverUrl": "/covers/larks-tongues-in-aspic.jpg",
       "tracklist": [
-        { "position": "A1", "title": "Larks' Tongues in Aspic, Part One", "durationSeconds": 816 },
-        { "position": "A2", "title": "Book of Saturday", "durationSeconds": 169 },
+        {
+          "position": "A1",
+          "title": "Larks' Tongues in Aspic, Part One",
+          "durationSeconds": 816
+        },
+        {
+          "position": "A2",
+          "title": "Book of Saturday",
+          "durationSeconds": 169
+        },
         { "position": "A3", "title": "Exiles", "durationSeconds": 460 },
         { "position": "B1", "title": "Easy Money", "durationSeconds": 474 },
-        { "position": "B2", "title": "The Talking Drum", "durationSeconds": 446 },
-        { "position": "B3", "title": "Larks' Tongues in Aspic, Part Two", "durationSeconds": 432 }
+        {
+          "position": "B2",
+          "title": "The Talking Drum",
+          "durationSeconds": 446
+        },
+        {
+          "position": "B3",
+          "title": "Larks' Tongues in Aspic, Part Two",
+          "durationSeconds": 432
+        }
       ]
     }
   ],
   "users": [
-    { "id": "1", "email": "anna@example.com", "name": "Анна" },
-    { "id": "2", "email": "max@example.com", "name": "Максим" },
-    { "id": "3", "email": "olena@example.com", "name": "Олена" }
+    { "id": "1", "email": "anna@example.com", "name": "Anna" },
+    { "id": "2", "email": "max@example.com", "name": "Max" },
+    { "id": "3", "email": "olena@example.com", "name": "Olena" }
   ]
 }

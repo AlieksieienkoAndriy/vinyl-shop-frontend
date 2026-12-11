@@ -4,7 +4,7 @@ import { ApiError } from './ApiError'
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers)
 
-  // Заголовок формата нужен только запросам с телом (создание, изменение)
+  // Content-Type is only needed for requests with a body (create, update)
   if (init?.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
@@ -14,18 +14,18 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`${API_URL}${path}`, { ...init, headers })
   } catch (error) {
-    // Отмена запроса — не ошибка сети, отдаём её дальше как есть
+    // Aborting a request is not a network error, rethrow it unchanged
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw error
     }
-    throw new ApiError(0, 'Не удалось связаться с сервером')
+    throw new ApiError(0, 'Unable to reach the server')
   }
 
   if (!response.ok) {
-    throw new ApiError(response.status, `Ошибка запроса: ${response.status} ${response.statusText}`)
+    throw new ApiError(response.status, `Request failed: ${response.status} ${response.statusText}`)
   }
 
-  // Сервер присылает просто данные, и TypeScript не может проверить их форму.
-  // Мы доверяем API-контракту; следующая линия защиты — маппер в сущности.
+  // The server sends raw data and TypeScript cannot verify its shape.
+  // We trust the API contract; entity mappers are the next line of defense.
   return (await response.json()) as T
 }
