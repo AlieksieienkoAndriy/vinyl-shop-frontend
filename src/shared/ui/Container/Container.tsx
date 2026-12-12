@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import styles from "./Container.module.css";
+import { classNames } from "@/shared/lib";
 
 interface ContainerProps {
   children: ReactNode;
@@ -7,7 +8,7 @@ interface ContainerProps {
 }
 
 export function Container({ children, className }: ContainerProps) {
-  const classes = [styles.container, className].filter(Boolean).join(" ");
-
-  return <div className={classes}>{children}</div>;
+  return (
+    <div className={classNames(styles.container, className)}>{children}</div>
+  );
 }
