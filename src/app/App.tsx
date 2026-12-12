@@ -1,4 +1,10 @@
+import { Layout } from "./layout/Layout";
 
-export default function App() {
-  return <h1>Vinyl Shop</h1>
+export function App() {
+  return (
+    <Layout>
+      <h1>Catalog</h1>
+      <p>Releases will appear here.</p>
+    </Layout>
+  );
 }
