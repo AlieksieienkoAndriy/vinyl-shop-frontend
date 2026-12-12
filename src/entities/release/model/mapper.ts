@@ -1,11 +1,11 @@
-import type { Release, ReleaseDto, Track, TrackDto } from './types'
+import type { Release, ReleaseDto, Track, TrackDto } from "./types";
 
 function mapTrack(dto: TrackDto): Track {
   return {
     position: dto.position,
     title: dto.title,
     durationSeconds: dto.durationSeconds ?? null,
-  }
+  };
 }
 
 export function mapRelease(dto: ReleaseDto): Release {
@@ -21,5 +21,5 @@ export function mapRelease(dto: ReleaseDto): Release {
     stock: dto.stock,
     tracklist: dto.tracklist.map(mapTrack),
     coverUrl: dto.coverUrl,
-  }
+  };
 }

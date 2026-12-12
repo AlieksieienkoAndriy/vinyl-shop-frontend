@@ -1,2 +1,6 @@
-export type { Release, Track } from './model/types'
-export { getReleases, getReleaseById, getReleasesByArtistId } from './api/releaseApi'
+export type { Release, Track } from "./model/types";
+export {
+  getReleases,
+  getReleaseById,
+  getReleasesByArtistId,
+} from "./api/releaseApi";

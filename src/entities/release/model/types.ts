@@ -1,42 +1,41 @@
-import type { ArtistShort } from '@/entities/artist'
+import type { ArtistShort } from "@/entities/artist";
 
 export interface TrackDto {
-  position: string
-  title: string
-  durationSeconds?: number | null
+  position: string;
+  title: string;
+  durationSeconds?: number | null;
 }
 
 export interface ReleaseDto {
-  id: string
-  artistId: string
+  id: string;
+  artistId: string;
   // Embedded by the server (json-server adds it via ?_expand=artist)
   artist: {
-    id: string
-    name: string
-  }
-  title: string
-  releaseYear: number
-  price: number
-  stock: number
-  tracklist: TrackDto[]
-  coverUrl: string
+    id: string;
+    name: string;
+  };
+  title: string;
+  releaseYear: number;
+  price: number;
+  stock: number;
+  tracklist: TrackDto[];
+  coverUrl: string;
 }
 
 export interface Track {
-  position: string
-  title: string
-  durationSeconds: number | null
+  position: string;
+  title: string;
+  durationSeconds: number | null;
 }
 
 export interface Release {
-  id: string
-  artist: ArtistShort
-  title: string
-  releaseYear: number
+  id: string;
+  artist: ArtistShort;
+  title: string;
+  releaseYear: number;
   /** Price in kopecks (integer) */
-  price: number
-  stock: number
-  tracklist: Track[]
-  coverUrl: string
+  price: number;
+  stock: number;
+  tracklist: Track[];
+  coverUrl: string;
 }
-

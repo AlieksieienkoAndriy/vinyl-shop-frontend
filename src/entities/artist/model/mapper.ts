@@ -1,4 +1,4 @@
-import type { Artist, ArtistDto } from './types'
+import type { Artist, ArtistDto } from "./types";
 
 export function mapArtist(dto: ArtistDto): Artist {
   return {
@@ -6,5 +6,5 @@ export function mapArtist(dto: ArtistDto): Artist {
     name: dto.name,
     bio: dto.bio ?? null,
     photoUrl: dto.photoUrl ?? null,
-  }
+  };
 }
