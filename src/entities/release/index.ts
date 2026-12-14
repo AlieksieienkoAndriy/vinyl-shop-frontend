@@ -4,3 +4,5 @@ export {
   getReleaseById,
   getReleasesByArtistId,
 } from "./api/releaseApi";
+
+export { ReleaseCard } from "./ui/ReleaseCard";
