@@ -6,3 +6,5 @@ export {
 } from "./api/releaseApi";
 
 export { ReleaseCard } from "./ui/ReleaseCard";
+
+export { ReleaseGrid } from "./ui/ReleaseGrid";
