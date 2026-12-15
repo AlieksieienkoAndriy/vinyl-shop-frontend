@@ -25,6 +25,16 @@
   opacity: 0.5;
 }
 
+.coverPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 .badgeOutOfStock {
   position: absolute;
   top: var(--space-sm);

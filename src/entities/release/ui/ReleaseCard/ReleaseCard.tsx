@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { Release } from "../../model/types";
 import styles from "./ReleaseCard.module.css";
 import { Badge } from "@/shared/ui";
@@ -10,20 +10,26 @@ interface ReleaseCardProps {
 }
 
 export function ReleaseCard({ release, action }: ReleaseCardProps) {
+  const [hasImageError, setHasImageError] = useState(false);
   const isOutOfStock = release.stock === 0;
 
   return (
     <article className={styles.releaseCard}>
       <div className={styles.coverWrapper}>
-        <img
-          className={classNames(
-            styles.cover,
-            isOutOfStock && styles.coverOutOfStock,
-          )}
-          src={release.coverUrl}
-          alt={`${release.title} cover`}
-          loading="lazy"
-        />
+        {hasImageError ? (
+          <div className={styles.coverPlaceholder}>No cover</div>
+        ) : (
+          <img
+            className={classNames(
+              styles.cover,
+              isOutOfStock && styles.coverOutOfStock,
+            )}
+            src={release.coverUrl}
+            alt={`${release.title} cover`}
+            loading="lazy"
+            onError={() => setHasImageError(true)}
+          />
+        )}
 
         {isOutOfStock && (
           <Badge variant="danger" className={styles.badgeOutOfStock}>
