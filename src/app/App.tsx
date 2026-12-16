@@ -1,10 +1,6 @@
-import { CatalogPage } from "@/pages/catalog";
-import { Layout } from "./layout/Layout";
+import { RouterProvider } from "react-router/dom";
+import { router } from "./router/router";
 
 export function App() {
-  return (
-    <Layout>
-      <CatalogPage />
-    </Layout>
-  );
+  return <RouterProvider router={router} />;
 }

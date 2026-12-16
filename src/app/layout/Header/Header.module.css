@@ -30,3 +30,8 @@
 .link:focus-visible {
   color: var(--color-accent-hover);
 }
+
+.active {
+  color: var(--color-accent);
+  font-weight: 700;
+}
