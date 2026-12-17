@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from "react";
+import { Link } from "react-router";
 import type { Release } from "../../model/types";
 import styles from "./ReleaseCard.module.css";
 import { Badge } from "@/shared/ui";
+import { ROUTES } from "@/shared/config";
 import { classNames, formatPrice } from "@/shared/lib";
 
 interface ReleaseCardProps {
@@ -39,8 +41,14 @@ export function ReleaseCard({ release, action }: ReleaseCardProps) {
       </div>
 
       <div className={styles.body}>
-        <h2 className={styles.title} title={release.title}>
-          {release.title}
+        <h2 className={styles.title}>
+          <Link
+            className={styles.link}
+            to={ROUTES.release(release.id)}
+            title={release.title}
+          >
+            {release.title}
+          </Link>
         </h2>
         <p className={styles.description}>
           {release.artist.name} · {release.releaseYear}

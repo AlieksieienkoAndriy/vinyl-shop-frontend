@@ -8,3 +8,9 @@ export {
 export { ReleaseCard } from "./ui/ReleaseCard";
 
 export { ReleaseGrid } from "./ui/ReleaseGrid";
+
+export { type TrackSide, getSideByTrack } from "./model/tracklist";
+
+export { Tracklist } from "./ui/Tracklist";
+
+export { ReleaseDetails } from "./ui/ReleaseDetails";

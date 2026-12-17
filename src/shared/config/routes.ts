@@ -3,4 +3,6 @@ export const ROUTES = {
   cart: "/cart",
   login: "/login",
   profile: "/profile",
+  releasePattern: "/releases/:id",
+  release: (id: string) => `/releases/${encodeURIComponent(id)}`,
 } as const;

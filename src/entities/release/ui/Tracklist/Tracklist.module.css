@@ -1,0 +1,58 @@
+.tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sideHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sideTitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.tracks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  display: flex;
+  gap: var(--space-md);
+  padding-block: var(--space-xs);
+}
+
+.position {
+  min-width: 2.5rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.trackTitle {
+  flex-grow: 1;
+}
+
+.duration {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
