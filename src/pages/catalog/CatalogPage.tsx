@@ -1,79 +1,49 @@
-import { getReleases, ReleaseGrid, type Release } from "@/entities/release";
-import { Button } from "@/shared/ui";
+import { getReleases, ReleaseGrid } from "@/entities/release";
+import { getRequestErrorMessage } from "@/shared/api";
+import { useRequest } from "@/shared/hooks";
+import { Button, ErrorState } from "@/shared/ui";
 import styles from "./CatalogPage.module.css";
-import { useEffect, useState } from "react";
-import { ApiError, isAbortError } from "@/shared/api";
 
-type CatalogState =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "success"; releases: Release[] };
-
-function getErrorMessage(error: unknown) {
-  return error instanceof ApiError && error.status === 0
-    ? "Cannot reach the server. Check your connection and try again."
-    : "Failed to load releases. Please try again.";
+// Declared at module level on purpose: its identity never changes,
+// so useRequest does not re-run the request on every render.
+// The catalog has no argument, so the first parameter is unused.
+function loadReleases(_arg: undefined, signal: AbortSignal) {
+  return getReleases(signal);
 }
 
 export function CatalogPage() {
-  const [requestState, setRequestState] = useState<CatalogState>({
-    status: "loading",
-  });
+  const { state, retry } = useRequest(loadReleases, undefined);
 
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getReleases(controller.signal)
-      .then((releases) => {
-        setRequestState({ status: "success", releases });
-      })
-      .catch((error: unknown) => {
-        if (isAbortError(error)) return;
-
-        setRequestState({
-          status: "error",
-          message: getErrorMessage(error),
-        });
-        console.error(error);
-      });
-
-    return () => controller.abort();
-  }, [attempt]);
-
-  const handleRetry = () => {
-    setRequestState({ status: "loading" });
-    setAttempt((prev) => prev + 1);
-  };
-
-  const renderContent = () => {
-    switch (requestState.status) {
+  function renderContent() {
+    switch (state.status) {
       case "loading":
-        return <p role="status">Loading releases...</p>;
+        return <p role="status">Loading releases…</p>;
+      case "notFound":
+        return <p>Releases not found.</p>;
       case "error":
         return (
-          <>
-            <p role="alert">{requestState.message}</p>
-            <Button variant="secondary" onClick={handleRetry}>
-              Try again
-            </Button>
-          </>
+          <ErrorState
+            message={getRequestErrorMessage(
+              state.error,
+              "Failed to load releases. Please try again.",
+            )}
+            onRetry={retry}
+          />
         );
       case "success":
-        if (requestState.releases.length === 0) {
+        if (state.data.length === 0) {
           return <p>No releases found.</p>;
         }
         return (
           <ReleaseGrid
-            releases={requestState.releases}
+            releases={state.data}
             renderAction={(release) => (
               <Button disabled={release.stock === 0}>Add to cart</Button>
             )}
           />
         );
     }
-  };
+  }
 
   return (
     <>
