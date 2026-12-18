@@ -1,38 +1,17 @@
-import { useLocation, useNavigate, useParams } from "react-router";
-import { ROUTES } from "@/shared/config";
-import { Button } from "@/shared/ui";
-import styles from "./ReleasePage.module.css";
+import { useParams } from "react-router";
+import { BackButton } from "@/shared/ui";
 import { ReleaseView } from "./ReleaseView";
 import { ReleaseNotFound } from "./ReleaseNotFound";
-
-function BackButton() {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  function handleBack() {
-    // "default" means this is the first page in the history: nowhere to go back to
-    if (location.key === "default") {
-      navigate(ROUTES.home);
-    } else {
-      navigate(-1);
-    }
-  }
-
-  return (
-    <div className={styles.back}>
-      <Button variant="secondary" onClick={handleBack}>
-        Back
-      </Button>
-    </div>
-  );
-}
+import styles from "./ReleasePage.module.css";
 
 export function ReleasePage() {
   const { id } = useParams();
 
   return (
     <>
-      <BackButton />
+      <div className={styles.back}>
+        <BackButton />
+      </div>
       {id ? <ReleaseView key={id} releaseId={id} /> : <ReleaseNotFound />}
     </>
   );

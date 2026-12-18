@@ -1,10 +1,10 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
-import type { Release } from "../../model/types";
-import styles from "./ReleaseCard.module.css";
-import { Badge } from "@/shared/ui";
 import { ROUTES } from "@/shared/config";
 import { classNames, formatPrice } from "@/shared/lib";
+import { Badge, ImageWithFallback } from "@/shared/ui";
+import type { Release } from "../../model/types";
+import styles from "./ReleaseCard.module.css";
 
 interface ReleaseCardProps {
   release: Release;
@@ -12,26 +12,21 @@ interface ReleaseCardProps {
 }
 
 export function ReleaseCard({ release, action }: ReleaseCardProps) {
-  const [hasImageError, setHasImageError] = useState(false);
   const isOutOfStock = release.stock === 0;
 
   return (
     <article className={styles.releaseCard}>
       <div className={styles.coverWrapper}>
-        {hasImageError ? (
-          <div className={styles.coverPlaceholder}>No cover</div>
-        ) : (
-          <img
-            className={classNames(
-              styles.cover,
-              isOutOfStock && styles.coverOutOfStock,
-            )}
-            src={release.coverUrl}
-            alt={`${release.title} cover`}
-            loading="lazy"
-            onError={() => setHasImageError(true)}
-          />
-        )}
+        <ImageWithFallback
+          className={classNames(
+            styles.cover,
+            isOutOfStock && styles.coverOutOfStock,
+          )}
+          src={release.coverUrl}
+          alt={`${release.title} cover`}
+          fallbackText="No cover"
+          loading="lazy"
+        />
 
         {isOutOfStock && (
           <Badge variant="danger" className={styles.badgeOutOfStock}>
@@ -43,7 +38,7 @@ export function ReleaseCard({ release, action }: ReleaseCardProps) {
       <div className={styles.body}>
         <h2 className={styles.title}>
           <Link
-            className={styles.link}
+            className={styles.titleLink}
             to={ROUTES.release(release.id)}
             title={release.title}
           >
@@ -51,7 +46,13 @@ export function ReleaseCard({ release, action }: ReleaseCardProps) {
           </Link>
         </h2>
         <p className={styles.description}>
-          {release.artist.name} · {release.releaseYear}
+          <Link
+            className={styles.artistLink}
+            to={ROUTES.artist(release.artist.id)}
+          >
+            {release.artist.name}
+          </Link>{" "}
+          · {release.releaseYear}
         </p>
 
         <div className={styles.footer}>

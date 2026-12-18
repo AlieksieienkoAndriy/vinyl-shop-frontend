@@ -25,16 +25,6 @@
   opacity: 0.5;
 }
 
-.coverPlaceholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
 .badgeOutOfStock {
   position: absolute;
   top: var(--space-sm);
@@ -61,6 +51,31 @@
   font-size: var(--font-size-md);
 }
 
+.titleLink,
+.artistLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.titleLink:hover,
+.titleLink:focus-visible,
+.artistLink:hover,
+.artistLink:focus-visible {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+/* The title is clipped by overflow: hidden, so its own focus ring is cut off.
+   Highlight the whole card instead. */
+.titleLink:focus-visible {
+  outline: none;
+}
+
+.releaseCard:has(.titleLink:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .description {
   margin: 0;
   color: var(--color-text-muted);
@@ -84,24 +99,4 @@
 .action {
   display: flex;
   flex-direction: column;
-}
-
-.link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.link:hover,
-.link:focus-visible {
-  color: var(--color-accent-hover);
-  text-decoration: underline;
-}
-
-.link:focus-visible {
-  outline: none;
-}
-
-.releaseCard:has(.link:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
 }

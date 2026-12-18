@@ -7,6 +7,7 @@ import { ProfilePage } from "@/pages/profile";
 import { NotFoundPage } from "@/pages/not-found";
 import { Layout } from "../layout/Layout";
 import { ReleasePage } from "@/pages/release";
+import { ArtistPage } from "@/pages/artist";
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       { path: ROUTES.profile, element: <ProfilePage /> },
       { path: ROUTES.login, element: <LoginPage /> },
       { path: ROUTES.releasePattern, element: <ReleasePage /> },
+      { path: ROUTES.artistPattern, element: <ArtistPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

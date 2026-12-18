@@ -1,6 +1,8 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import { ROUTES } from "@/shared/config";
 import { formatPrice } from "@/shared/lib";
-import { Badge } from "@/shared/ui";
+import { Badge, ImageWithFallback } from "@/shared/ui";
 import type { Release } from "../../model/types";
 import { Tracklist } from "../Tracklist";
 import styles from "./ReleaseDetails.module.css";
@@ -11,27 +13,25 @@ interface ReleaseDetailsProps {
 }
 
 export function ReleaseDetails({ release, action }: ReleaseDetailsProps) {
-  const [hasImageError, setHasImageError] = useState(false);
   const isOutOfStock = release.stock === 0;
 
   return (
     <article className={styles.details}>
-      {hasImageError ? (
-        <div className={styles.coverPlaceholder}>No cover</div>
-      ) : (
-        <img
-          className={styles.cover}
-          src={release.coverUrl}
-          alt={`${release.title} cover`}
-          onError={() => setHasImageError(true)}
-        />
-      )}
+      <ImageWithFallback
+        className={styles.cover}
+        src={release.coverUrl}
+        alt={`${release.title} cover`}
+        fallbackText="No cover"
+      />
 
       <div className={styles.content}>
         <div className={styles.info}>
           <h1 className={styles.title}>{release.title}</h1>
           <p className={styles.meta}>
-            {release.artist.name} · {release.releaseYear}
+            <Link className={styles.link} to={ROUTES.artist(release.artist.id)}>
+              {release.artist.name}
+            </Link>{" "}
+            · {release.releaseYear}
           </p>
           <p className={styles.price}>{formatPrice(release.price)}</p>
           {isOutOfStock ? (
