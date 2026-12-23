@@ -1,4 +1,9 @@
 import { getReleases, ReleaseGrid } from "@/entities/release";
+import {
+  CatalogFilters,
+  filterReleases,
+  useCatalogFilters,
+} from "@/features/catalog-filters";
 import { getRequestErrorMessage } from "@/shared/api";
 import { useRequest } from "@/shared/hooks";
 import { Button, ErrorState } from "@/shared/ui";
@@ -13,6 +18,8 @@ function loadReleases(_arg: undefined, signal: AbortSignal) {
 
 export function CatalogPage() {
   const { state, retry } = useRequest(loadReleases, undefined);
+  const { filters, appliedFilters, updateFilters, resetFilters } =
+    useCatalogFilters();
 
   function renderContent() {
     switch (state.status) {
@@ -30,24 +37,51 @@ export function CatalogPage() {
             onRetry={retry}
           />
         );
-      case "success":
+      case "success": {
         if (state.data.length === 0) {
           return <p>No releases found.</p>;
         }
+
+        // Derived data: computed on every render, never stored in state
+        const visibleReleases = filterReleases(state.data, appliedFilters);
+
+        if (visibleReleases.length === 0) {
+          return (
+            <>
+              <p>No releases match your filters.</p>
+              <Button variant="secondary" onClick={resetFilters}>
+                Reset filters
+              </Button>
+            </>
+          );
+        }
+
         return (
-          <ReleaseGrid
-            releases={state.data}
-            renderAction={(release) => (
-              <Button disabled={release.stock === 0}>Add to cart</Button>
-            )}
-          />
+          <>
+            <p className={styles.count}>
+              Showing {visibleReleases.length} of {state.data.length} releases
+            </p>
+            <ReleaseGrid
+              releases={visibleReleases}
+              renderAction={(release) => (
+                <Button disabled={release.stock === 0}>Add to cart</Button>
+              )}
+            />
+          </>
         );
+      }
     }
   }
 
   return (
     <>
       <h1 className={styles.title}>Catalog</h1>
+
+      <CatalogFilters
+        filters={filters}
+        onChange={updateFilters}
+        onReset={resetFilters}
+      />
 
       {renderContent()}
     </>
