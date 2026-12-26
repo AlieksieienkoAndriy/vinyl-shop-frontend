@@ -1,4 +1,5 @@
-import { getReleases, ReleaseGrid } from "@/entities/release";
+import { useMemo } from "react";
+import { getReleases, ReleaseGrid, type Release } from "@/entities/release";
 import {
   CatalogFilters,
   filterReleases,
@@ -8,6 +9,15 @@ import { getRequestErrorMessage } from "@/shared/api";
 import { useRequest } from "@/shared/hooks";
 import { Button, ErrorState } from "@/shared/ui";
 import styles from "./CatalogPage.module.css";
+
+// Stable reference: a new [] on every render would defeat useMemo below
+const EMPTY_RELEASES: Release[] = [];
+
+// Module level: it uses nothing from the component, so its identity never changes
+// and memo(ReleaseGrid) is not defeated by a new function on every render
+function renderAddToCart(release: Release) {
+  return <Button disabled={release.stock === 0}>Add to cart</Button>;
+}
 
 // Declared at module level on purpose: its identity never changes,
 // so useRequest does not re-run the request on every render.
@@ -20,6 +30,14 @@ export function CatalogPage() {
   const { state, retry } = useRequest(loadReleases, undefined);
   const { filters, appliedFilters, updateFilters, resetFilters } =
     useCatalogFilters();
+
+  const releases = state.status === "success" ? state.data : EMPTY_RELEASES;
+
+  // Keeps the same reference until the data or the applied filters change
+  const visibleReleases = useMemo(
+    () => filterReleases(releases, appliedFilters),
+    [releases, appliedFilters],
+  );
 
   function renderContent() {
     switch (state.status) {
@@ -37,13 +55,10 @@ export function CatalogPage() {
             onRetry={retry}
           />
         );
-      case "success": {
-        if (state.data.length === 0) {
+      case "success":
+        if (releases.length === 0) {
           return <p>No releases found.</p>;
         }
-
-        // Derived data: computed on every render, never stored in state
-        const visibleReleases = filterReleases(state.data, appliedFilters);
 
         if (visibleReleases.length === 0) {
           return (
@@ -59,17 +74,14 @@ export function CatalogPage() {
         return (
           <>
             <p className={styles.count}>
-              Showing {visibleReleases.length} of {state.data.length} releases
+              Showing {visibleReleases.length} of {releases.length} releases
             </p>
             <ReleaseGrid
               releases={visibleReleases}
-              renderAction={(release) => (
-                <Button disabled={release.stock === 0}>Add to cart</Button>
-              )}
+              renderAction={renderAddToCart}
             />
           </>
         );
-      }
     }
   }
 

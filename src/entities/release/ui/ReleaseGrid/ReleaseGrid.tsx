@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import type { Release } from "../../model/types";
 import { ReleaseCard } from "../ReleaseCard";
 import styles from "./ReleaseGrid.module.css";
@@ -8,7 +8,11 @@ interface ReleaseGridProps {
   renderAction?: (release: Release) => ReactNode;
 }
 
-export function ReleaseGrid({ releases, renderAction }: ReleaseGridProps) {
+// memo: skips re-rendering while `releases` and `renderAction` keep their references
+export const ReleaseGrid = memo(function ReleaseGrid({
+  releases,
+  renderAction,
+}: ReleaseGridProps) {
   return (
     <ul className={styles.list}>
       {releases.map((release) => (
@@ -18,4 +22,4 @@ export function ReleaseGrid({ releases, renderAction }: ReleaseGridProps) {
       ))}
     </ul>
   );
-}
+});
