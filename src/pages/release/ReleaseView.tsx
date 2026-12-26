@@ -1,8 +1,9 @@
 import { getReleaseById, ReleaseDetails } from "@/entities/release";
 import { useRequest } from "@/shared/hooks";
 import { getRequestErrorMessage } from "@/shared/api";
-import { Button, ErrorState } from "@/shared/ui";
+import { ErrorState } from "@/shared/ui";
 import { ReleaseNotFound } from "./ReleaseNotFound";
+import { ReleaseActions } from "./ReleaseActions";
 
 interface ReleaseViewProps {
   releaseId: string;
@@ -30,9 +31,7 @@ export function ReleaseView({ releaseId }: ReleaseViewProps) {
       return (
         <ReleaseDetails
           release={state.data}
-          action={
-            <Button disabled={state.data.stock === 0}>Add to cart</Button>
-          }
+          action={<ReleaseActions release={state.data} />}
         />
       );
   }

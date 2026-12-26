@@ -1,11 +1,17 @@
 import type { Artist } from "@/entities/artist";
 import { ReleaseGrid, type Release } from "@/entities/release";
-import { Button, ImageWithFallback } from "@/shared/ui";
+import { AddToCartButton } from "@/features/cart";
+import { ImageWithFallback } from "@/shared/ui";
 import styles from "./ArtistDetails.module.css";
 
 interface ArtistDetailsProps {
   artist: Artist;
   releases: Release[];
+}
+
+// Module level: a stable reference, so memo(ReleaseGrid) is not defeated
+function renderAddToCart(release: Release) {
+  return <AddToCartButton release={release} />;
 }
 
 export function ArtistDetails({ artist, releases }: ArtistDetailsProps) {
@@ -29,12 +35,7 @@ export function ArtistDetails({ artist, releases }: ArtistDetailsProps) {
         <h2 className={styles.releasesTitle}>Releases ({releases.length})</h2>
 
         {releases.length > 0 ? (
-          <ReleaseGrid
-            releases={releases}
-            renderAction={(release) => (
-              <Button disabled={release.stock === 0}>Add to cart</Button>
-            )}
-          />
+          <ReleaseGrid releases={releases} renderAction={renderAddToCart} />
         ) : (
           <p>No releases of this artist in the store yet.</p>
         )}

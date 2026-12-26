@@ -35,3 +35,9 @@
   color: var(--color-accent);
   font-weight: 700;
 }
+
+.cartLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}

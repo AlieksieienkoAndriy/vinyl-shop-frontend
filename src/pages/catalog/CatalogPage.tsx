@@ -9,6 +9,7 @@ import { getRequestErrorMessage } from "@/shared/api";
 import { useRequest } from "@/shared/hooks";
 import { Button, ErrorState } from "@/shared/ui";
 import styles from "./CatalogPage.module.css";
+import { AddToCartButton } from "@/features/cart";
 
 // Stable reference: a new [] on every render would defeat useMemo below
 const EMPTY_RELEASES: Release[] = [];
@@ -16,7 +17,7 @@ const EMPTY_RELEASES: Release[] = [];
 // Module level: it uses nothing from the component, so its identity never changes
 // and memo(ReleaseGrid) is not defeated by a new function on every render
 function renderAddToCart(release: Release) {
-  return <Button disabled={release.stock === 0}>Add to cart</Button>;
+  return <AddToCartButton release={release} />;
 }
 
 // Declared at module level on purpose: its identity never changes,
