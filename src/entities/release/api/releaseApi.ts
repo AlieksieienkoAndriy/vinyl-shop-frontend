@@ -34,3 +34,21 @@ export async function getReleasesByArtistId(
   );
   return dtos.map(mapRelease);
 }
+
+export async function getReleasesByIds(
+  ids: string[],
+  signal?: AbortSignal,
+): Promise<Release[]> {
+  if (ids.length === 0) return [];
+
+  // json-server: repeated id parameters mean "any of these ids"
+  const query = ids.map((id) => `id=${encodeURIComponent(id)}`).join("&");
+  const dtos = await request<ReleaseDto[]>(
+    `/releases?${query}&${WITH_ARTIST}`,
+    {
+      signal,
+    },
+  );
+
+  return dtos.map(mapRelease);
+}

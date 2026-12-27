@@ -14,3 +14,4 @@ export { type TrackSide, getSideByTrack } from "./model/tracklist";
 export { Tracklist } from "./ui/Tracklist";
 
 export { ReleaseDetails } from "./ui/ReleaseDetails";
+export { getReleasesByIds } from "./api/releaseApi";
