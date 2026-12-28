@@ -1,4 +1,4 @@
-import { useId, type FormEvent } from "react";
+import { useId, useRef, type FormEvent } from "react";
 import { classNames } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import {
@@ -9,6 +9,7 @@ import {
   type CatalogFilterValues,
 } from "../model/catalogFilters";
 import styles from "./CatalogFilters.module.css";
+import { useHotkey } from "@/shared/hooks";
 
 interface CatalogFiltersProps {
   filters: CatalogFilterValues;
@@ -31,6 +32,7 @@ export function CatalogFilters({
   const minPriceId = `${id}-min-price`;
   const maxPriceId = `${id}-max-price`;
   const priceErrorId = `${id}-price-error`;
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const isRangeValid = isPriceRangeValid(filters);
   const priceInputClassName = classNames(
@@ -38,6 +40,17 @@ export function CatalogFilters({
     styles.priceInput,
     !isRangeValid && styles.controlInvalid,
   );
+
+  useHotkey("/", (event) => {
+    event.preventDefault(); // otherwise "/" would be typed into the focused field
+    searchRef.current?.focus();
+    searchRef.current?.select();
+  });
+
+  function handleReset() {
+    onReset();
+    searchRef.current?.focus();
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     // Enter in the search field must not submit the form and reload the page
@@ -48,13 +61,18 @@ export function CatalogFilters({
     <form className={styles.form} role="search" onSubmit={handleSubmit}>
       <div className={styles.field}>
         <label className={styles.label} htmlFor={searchId}>
-          Search
+          Search{" "}
+          <kbd className={styles.kbd} aria-hidden="true">
+            /
+          </kbd>
         </label>
         <input
+          ref={searchRef}
           id={searchId}
           className={styles.control}
           type="search"
           placeholder="Title or artist"
+          aria-keyshortcuts="/"
           value={filters.search}
           onChange={(event) => onChange({ search: event.target.value })}
         />
@@ -130,7 +148,7 @@ export function CatalogFilters({
 
       <Button
         variant="secondary"
-        onClick={onReset}
+        onClick={handleReset}
         disabled={areFiltersDefault(filters)}
       >
         Reset
