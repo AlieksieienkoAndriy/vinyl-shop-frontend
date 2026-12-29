@@ -6,9 +6,10 @@ import styles from "./CartSummary.module.css";
 interface CartSummaryProps {
   totals: CartTotals;
   onClear: () => void;
+  onCheckout: () => void;
 }
 
-export function CartSummary({ totals, onClear }: CartSummaryProps) {
+export function CartSummary({ totals, onClear, onCheckout }: CartSummaryProps) {
   const isCheckoutBlocked = totals.totalQuantity === 0 || totals.hasUnavailable;
 
   return (
@@ -22,8 +23,9 @@ export function CartSummary({ totals, onClear }: CartSummaryProps) {
         <span>{formatPrice(totals.totalPrice)}</span>
       </p>
 
-      {/* Checkout appears in stage 11: for now the button does nothing */}
-      <Button disabled={isCheckoutBlocked}>Checkout</Button>
+      <Button disabled={isCheckoutBlocked} onClick={onCheckout}>
+        Checkout
+      </Button>
 
       {totals.hasUnavailable && (
         <p className={styles.hint}>Remove unavailable items to continue.</p>

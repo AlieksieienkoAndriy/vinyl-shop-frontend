@@ -1,5 +1,6 @@
 import { useAuth } from "@/features/auth";
 import { Button } from "@/shared/ui";
+import { OrderHistory } from "./OrderHistory";
 
 export function ProfilePage() {
   const { user, logout } = useAuth();
@@ -16,7 +17,8 @@ export function ProfilePage() {
       <Button variant="secondary" onClick={logout}>
         Log out
       </Button>
-      <p>Your orders will appear here.</p>
+      <h2>Your orders</h2>
+      <OrderHistory userId={user.id} />
     </>
   );
 }

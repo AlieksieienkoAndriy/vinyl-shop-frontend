@@ -581,5 +581,6 @@
     { "id": "1", "email": "anna@example.com", "name": "Anna" },
     { "id": "2", "email": "max@example.com", "name": "Max" },
     { "id": "3", "email": "olena@example.com", "name": "Olena" }
-  ]
+  ],
+  "orders": []
 }

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
   CartLineItem,
   CartSummary,
@@ -14,6 +14,7 @@ import styles from "./CartPage.module.css";
 export function CartPage() {
   const { items, setQuantity, removeFromCart, clearCart } = useCart();
   const { state, retry, lines, notices } = useCartReleases();
+  const navigate = useNavigate();
 
   const noticesBlock =
     notices.length > 0 ? (
@@ -68,7 +69,11 @@ export function CartPage() {
                   />
                 ))}
               </ul>
-              <CartSummary totals={getCartTotals(lines)} onClear={clearCart} />
+              <CartSummary
+                totals={getCartTotals(lines)}
+                onClear={clearCart}
+                onCheckout={() => navigate(ROUTES.checkout)}
+              />
             </div>
           </>
         );
