@@ -8,6 +8,7 @@ import { NotFoundPage } from "@/pages/not-found";
 import { Layout } from "../layout/Layout";
 import { ReleasePage } from "@/pages/release";
 import { ArtistPage } from "@/pages/artist";
+import { RequireAuth } from "@/features/auth";
 
 export const router = createBrowserRouter([
   {
@@ -16,10 +17,14 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <CatalogPage /> },
       { path: ROUTES.cart, element: <CartPage /> },
-      { path: ROUTES.profile, element: <ProfilePage /> },
       { path: ROUTES.login, element: <LoginPage /> },
       { path: ROUTES.releasePattern, element: <ReleasePage /> },
       { path: ROUTES.artistPattern, element: <ArtistPage /> },
+      {
+        // A pathless route: it only adds the guard around its children
+        element: <RequireAuth />,
+        children: [{ path: ROUTES.profile, element: <ProfilePage /> }],
+      },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
